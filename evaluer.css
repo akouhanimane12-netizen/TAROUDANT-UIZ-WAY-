@@ -1,0 +1,192 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #15ae9c 0%, #3c568b 50%, #11acbd 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.evaluer-container {
+    width: 100%;
+    max-width: 500px;
+}
+
+.evaluer-card {
+    background: white;
+    border-radius: 24px;
+    padding: 35px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.evaluer-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.evaluer-header i {
+    font-size: 50px;
+    color: #ffc107;
+    margin-bottom: 15px;
+}
+
+.evaluer-header h1 {
+    color: #0F1C3A;
+    font-size: 1.8rem;
+}
+
+.conducteur-info {
+    background: #f0f4ff;
+    border-radius: 16px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.conducteur-info i {
+    font-size: 40px;
+    color: #3c7eff;
+}
+
+.conducteur-info span {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #0F1C3A;
+}
+
+.rating-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.rating-label {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.stars {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.stars i {
+    font-size: 40px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #ddd;
+}
+
+.stars i:hover,
+.stars i.active {
+    color: #ffc107;
+    transform: scale(1.1);
+}
+
+.comment-section {
+    margin-bottom: 30px;
+}
+
+.comment-section label {
+    display: block;
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.comment-section textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e6f0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    resize: vertical;
+}
+
+.comment-section textarea:focus {
+    outline: none;
+    border-color: #3c7eff;
+}
+
+.actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-annuler,
+.btn-envoyer {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-annuler {
+    background: #f0f0f0;
+    color: #666;
+}
+
+.btn-annuler:hover {
+    background: #e0e0e0;
+}
+
+.btn-envoyer {
+    background: linear-gradient(135deg, #3c7eff, #2b63d6);
+    color: white;
+}
+
+.btn-envoyer:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(60,126,255,0.4);
+}
+
+.message {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.success-msg {
+    color: #28a745;
+    background: rgba(40,167,69,0.1);
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.error-msg {
+    color: #dc3545;
+    background: rgba(220,53,69,0.1);
+    padding: 12px;
+    border-radius: 10px;
+}
+
+@media (max-width: 480px) {
+    .evaluer-card {
+        padding: 25px;
+    }
+    .stars i {
+        font-size: 30px;
+    }
+}

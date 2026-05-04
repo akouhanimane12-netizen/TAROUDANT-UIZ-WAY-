@@ -1,0 +1,187 @@
+/* ============================================
+   FICHIER: css/tableau_bord_admin_style.css
+   RÔLE : Styles pour le dashboard administrateur
+   ============================================ */
+
+* {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f0f2f5;
+}
+
+
+.logo1 img {
+    background-color:white;
+    
+     border: 4px solid bisque;
+    border-radius: 50%;
+    object-fit: cover;
+   
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+    height:130px;
+    width:auto;
+    margin-top: -3vh;
+    margin-left: -3vh;
+    animation: logoSlide 1.2s ease-out forwards;
+    padding: 3px;
+}
+
+.logo1 img:hover {
+    transform: scale(1.05);
+}
+
+
+/* ========== BARRE LATÉRALE ========== */
+.barre-laterale {
+    background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+    min-height: 100vh;
+    color: white;
+}
+
+.barre-laterale .nav-link {
+    color: white;
+    padding: 12px 20px;
+    margin: 5px 0;
+    border-radius: 10px;
+    transition: 0.3s;
+    text-decoration: none;
+    display: block;
+}
+
+.barre-laterale .nav-link:hover,
+.barre-laterale .nav-link.active {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.barre-laterale .nav-link i {
+    margin-right: 10px;
+}
+
+/* ========== BOUTONS ========== */
+.bouton-retour,
+.bouton-deconnexion {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    width: 100%;
+    text-align: left;
+    text-decoration: none;
+    display: block;
+    cursor: pointer;
+}
+
+.bouton-retour:hover,
+.bouton-deconnexion:hover {
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+/* ========== CARTES STATISTIQUES ========== */
+.carte-statistique {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.carte-statistique:hover {
+    transform: translateY(-5px);
+}
+
+.carte-statistique h3 {
+    font-size: 32px;
+    font-weight: bold;
+    color: #0d6efd;
+    margin: 10px 0;
+}
+
+.carte-statistique p {
+    color: #6c757d;
+    margin: 0;
+}
+
+.carte-statistique small {
+    color: #adb5bd;
+}
+
+/* ========== TABLEAUX ========== */
+.tableau-recent {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.tableau-recent .card-header {
+    background: white;
+    border-bottom: 1px solid #eee;
+    padding: 15px 20px;
+}
+
+.tableau-recent table {
+    width: 100%;
+    margin: 0;
+}
+
+.tableau-recent th {
+    background: #f8f9fa;
+    padding: 12px;
+    text-align: left;
+}
+
+.tableau-recent td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.badge-role-conducteur {
+    background: #0d6efd;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.badge-role-passager {
+    background: #28a745;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* ========== ESPACEMENT ========== */
+.marge-bas-4 {
+    margin-bottom: 20px;
+}
+
+.marge-bas-3 {
+    margin-bottom: 15px;
+}
+
+.padding-4 {
+    padding: 20px;
+}
+
+@media (max-width: 768px) {
+    
+.logo1 img {
+
+   
+    height:120px;
+    width: auto;
+    margin-top: -3vh;
+    margin-left: -3vh;
+    padding: 3px;
+}
+}

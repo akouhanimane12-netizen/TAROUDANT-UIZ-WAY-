@@ -1,0 +1,394 @@
+:root {
+    --primary-blue: #3c7eff; /* Bleu vif pour les actions (boutons, liens) */
+    --primary-blue-hover: #2563e4; /* Bleu légèrement plus foncé pour le survol */
+    --deep-dark: #7496e4; /* Bleu Marine foncé, utilisé pour le panneau de bienvenue */
+    --card-bg: #ffffff; /* Fond blanc pur de la carte (colonne droite) */
+    --text-dark: #1a1a1a; /* Couleur de texte sombre standard */
+    --text-light: #f0f0f0; /* Texte clair pour les fonds sombres */
+    --input-bg: #f7f9fc; /* Fond très léger pour les champs */
+    --border-light: #e0e6f0; /* Bordure subtile */
+    --shadow-subtle: rgba(0, 0, 0, 0.1);
+    --shadow-strong: rgba(0, 0, 0, 0.25);
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background:linear-gradient(to bottom,#22478c,transparent); ; 
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column; 
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+section {
+    width: 92%;
+    max-width: 1000px;
+    min-height: 600px;
+    display: flex;
+    flex-direction: row;
+    position: relative;
+    border-radius: 32px;
+    overflow: hidden;
+    background: var(--card-bg);
+    box-shadow: 0 15px 50px var(--shadow-subtle);
+    animation: fadeIn 0.6s ease-out;
+    flex: 1;
+}
+
+a{
+    text-align: center;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+section::before {
+    content: none !important;
+}
+
+
+.welcome-panel {
+    flex: 1;
+    min-width: 380px;
+    background-color: var(--deep-dark);
+    
+    display: flex;
+    flex-direction: column;
+    
+    justify-content: left; 
+    
+    align-items: flex-start;
+    padding: 50px 30px;
+    text-align: left; 
+    color: var(--text-light);
+    position: relative; 
+    overflow: hidden;
+    z-index: 10; 
+}
+
+
+.welcome-panel::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -100px;
+    width: 250px;
+    height: 100%;
+    background: var(--card-bg);
+    transform: skewX(-15deg);
+    z-index: 1;
+    box-shadow: -5px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+
+.welcome-panel .logo {
+    width: auto;
+    height: auto;
+    text-align: left; 
+    margin-bottom: 35px; 
+    z-index: 2;
+    filter: brightness(1.5) drop-shadow(0 0 5px rgba(255, 255, 255, 0.4));
+}
+
+.welcome-panel .logo img {
+    width: 140px; 
+    display: block;
+}
+
+.welcome-panel h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--text-light);
+    z-index: 2;
+    margin-left: 0;
+}
+
+.welcome-panel p {
+    font-size: 1rem;
+    margin-top: 5px;
+    margin-bottom: 30px;
+    color: white;
+    z-index: 2;
+}
+
+.register-btn {
+    background: var(--card-bg);
+    color: var(--deep-dark);
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 14px 40px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 2;
+    align-self: flex-start; 
+}
+
+.register-btn:hover {
+    background: #f0f0f0;
+    transform: scale(1.02);
+}
+
+
+
+
+
+form {
+    flex: 1.1;
+    padding: 50px 45px;
+    background: var(--card-bg);
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    text-align: left; 
+}
+
+
+label {
+    display: none;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: var(--input-bg);
+    border: 1px solid var(--border-light);
+    font-size: 1rem;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+    text-align: left; 
+    margin-top: 25px; 
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 4px rgba(60,126,255,0.2);
+    background: white;
+    outline: none;
+}
+
+input[type="file"] {
+    padding: 0; 
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1rem;
+    text-align: left;
+}
+
+input[type="file"]::file-selector-button {
+    background: var(--primary-blue);
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    margin-right: 15px;
+    transition:  0.3s, transform 0.1s;
+    font-weight: 500;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: var(--primary-blue-hover);
+}
+
+input[type="submit"] {
+    background: var(--primary-blue);
+    color: white;
+    font-size: 1.15rem;
+    width: 100%; 
+    
+    margin-top: auto; 
+    
+    padding: 16px 0;
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(60,126,255,0.4);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    text-align: center;
+}
+
+input[type="submit"]:hover {
+    background: var(--primary-blue-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(60,126,255,0.6);
+}
+
+footer {
+    margin-top: 20px;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 850px) {
+  section {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;   /* Welcome puis form */
+    height: auto;
+    min-height: auto;
+  }
+
+  .welcome-panel {
+    min-width: 100%;
+    padding: 40px 20px;
+  }
+  
+  form {
+    padding: 20px 16px;
+  }
+
+  /* Style par défaut pour tous les champs */
+  input,
+  select,
+  textarea {
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 14px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  /* Spécialement pour les input text */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    padding-right: 12px;    /* Espace interne à droite */
+    /* ou, si tu veux vraiment un espace externe: */
+    /* margin-right: 8px; */
+  }
+
+  /* Espace avant le bouton connecter */
+  input[type="submit"] {
+    margin-top: 24px;
+    margin-right: 0;
+    width: 100%;            /* Bouton bien centré et large */
+  }
+
+  .welcome-panel::after {
+    display: none;
+  }
+  
+}
+/* ====================== Styles spécifiques à la demande de course ====================== */
+
+#searchForm h2 {
+    text-align: center;
+    color: #0F1C3A;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+}
+
+#searchForm input,
+#searchForm select {
+    margin-top: 15px;
+}
+
+.resultats {
+    margin-top: 30px;
+}
+
+.trajet-card {
+    background: var(--card-bg, white);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: 1px solid #eee;
+}
+
+.trajet-card h4 {
+    color: var(--primary-blue, #3c7eff);
+    margin-bottom: 12px;
+    font-size: 1.25rem;
+}
+
+.info {
+    font-size: 0.95rem;
+    color: #444;
+    line-height: 1.7;
+}
+
+.btn-reserver {
+    background: var(--primary-blue, #3c7eff);
+    color: white;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+}
+
+.btn-reserver:hover {
+    background: var(--primary-blue-hover, #2b63d6);
+    transform: translateY(-2px);
+}
+
+
+
+.logo1 img {
+    
+    
+    background-color: white;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid  rgb(72, 101, 159);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+    height:130px;
+    width: auto;
+    margin-top: -3vh;
+    margin-left: -3vh;
+    animation: logoSlide 1.2s ease-out forwards;
+    padding: 3px;
+}
+
+.logo1 img:hover {
+    transform: scale(1.05);
+}
+   @media (max-width: 768px) { 
+.logo1 img {
+
+   
+    height:150px;
+    width: auto;
+    margin-top: -3vh;
+    margin-left: 10vh;
+    padding: 3px;
+}}
+
+@media (min-width: 861px) {
+  .welcome-panel p {
+    white-space: normal;
+    word-wrap: break-word;
+    word-break: normal;
+    max-width: 85%;
+  }
+}
+/* Centrage du message si aucun trajet */
+.no-results {
+    text-align: center;
+    padding: 40px 20px;
+    margin: 30px auto;
+    max-width: 450px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    font-size: 16px;
+    color: #6c757d;
+    border: 1px dashed #dee2e6;
+}
